@@ -100,16 +100,16 @@ public:
   <DisplayString>List</DisplayString>
   <Expand>
     <Synthetic Name="[0]">
-      <DisplayString>Seg: Pnt: ({upperLeftX},{upperLeftY}) - Pnt: ({upperLeftX + width},{upperLeftY})</DisplayString>
+      <DisplayString>Seg: ({upperLeftX},{upperLeftY}) - ({upperLeftX + width},{upperLeftY})</DisplayString>
     </Synthetic>
     <Synthetic Name="[1]">
-      <DisplayString>Seg: Pnt: ({upperLeftX + width},{upperLeftY}) - Pnt: ({upperLeftX + width},{upperLeftY + height})</DisplayString>
+      <DisplayString>Seg: ({upperLeftX + width},{upperLeftY}) - ({upperLeftX + width},{upperLeftY + height})</DisplayString>
     </Synthetic>
     <Synthetic Name="[2]">
-      <DisplayString>Seg: Pnt: ({upperLeftX + width},{upperLeftY + height}) - Pnt: ({upperLeftX},{upperLeftY + height})</DisplayString>
+      <DisplayString>Seg: ({upperLeftX + width},{upperLeftY + height}) - ({upperLeftX},{upperLeftY + height})</DisplayString>
     </Synthetic>
     <Synthetic Name="[3]">
-      <DisplayString>Seg: Pnt: ({upperLeftX},{upperLeftY + height}) - Pnt: ({upperLeftX},{upperLeftY})</DisplayString>
+      <DisplayString>Seg: ({upperLeftX},{upperLeftY + height}) - ({upperLeftX},{upperLeftY})</DisplayString>
     </Synthetic>
   </Expand>
 </Type>
