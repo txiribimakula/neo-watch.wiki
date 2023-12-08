@@ -17,111 +17,142 @@ Table of supported types with their default patterns:
 # Point
 
 ```cpp
-class Point
+class DemoPoint
 {
 public:
-    double x;
-    double y;
+    double demoX;
+    double demoY;
 };
 ```
 
 ```xml
-<Type Name="Point">
-  <DisplayString>Pnt: ({x},{y})</DisplayString>
-  <Expand>
-    <Synthetic Name="Parse">
-      <DisplayString>Pnt: ({x},{y})</DisplayString>
-    </Synthetic>
-  </Expand>
+<Type Name="DemoPoint">
+    <DisplayString>Pnt: ({demoX},{demoY})</DisplayString>
+    <Expand>
+        <Synthetic Name="Parse">
+            <DisplayString>Pnt: ({demoX},{demoX})</DisplayString>
+        </Synthetic>
+    </Expand>
 </Type>
 ```
 
-# Segment
+# Line Segment
 
 ```cpp
-class Segment
+class DemoLineSegment
 {
 public:
-    Point initialPoint;
-    Point finalPoint;
+    DemoPoint demoInitialPoint;
+    DemoPoint demoFinalPoint;
 };
 ```
 
 ```xml
-<Type Name="Segment">
-  <DisplayString>Seg: {initialPoint} - {finalPoint}</DisplayString>
-  <Expand>
-    <Synthetic Name="Parse">
-      <DisplayString>Seg: {initialPoint} - {finalPoint}</DisplayString>
-    </Synthetic>
-  </Expand>
+<Type Name="DemoLineSegment">
+    <DisplayString>Seg: {demoInitialPoint} - {demoFinalPoint}</DisplayString>
+    <Expand>
+        <Synthetic Name="Parse">
+            <DisplayString>Seg: {demoInitialPoint} - {demoFinalPoint}</DisplayString>
+        </Synthetic>
+    </Expand>
 </Type>
 ```
 
-# Arc
+# Arc Segment
 
 ```cpp
-class Arc
+class DemoArcSegment
 {
 public:
-    Point centerPoint;
-    float initialAngle;
-    float sweepAngle;
-    float radius;
+    DemoPoint demoCenterPoint;
+    double demoInitialAngle;
+    double demoSweepAngle;
+    double demoRadius;
 };
 ```
 
 ```xml
-<Type Name="Arc">
-  <DisplayString>Arc: C: {centerPoint} R: {radius} AngIni: {initialAngle} AngPaso: {sweepAngle}</DisplayString>
-  <Expand>
-    <Synthetic Name="Parse">
-      <DisplayString> Arc: C: {centerPoint} R: {radius} AngIni: {initialAngle} AngPaso: {sweepAngle} </DisplayString>
-    </Synthetic>
-  </Expand>
+<Type Name="DemoArcSegment">
+    <DisplayString>Arc: C: {demoCenterPoint} R: {demoRadius} AngIni: {demoInitialAngle} AngPaso: {demoSweepAngle}</DisplayString>
+    <Expand>
+        <Synthetic Name="Parse">
+            <DisplayString> Arc: C: {demoCenterPoint} R: {demoRadius} AngIni: {demoInitialAngle} AngPaso: {demoSweepAngle} </DisplayString>
+        </Synthetic>
+    </Expand>
 </Type>
 ```
+
+
+# Segment (with unions)
+
+```cpp
+class DemoSegment
+{
+public:
+    enum SegmentType { Line, Arc };
+    union Segment {
+        DemoLineSegment line;
+        DemoArcSegment arc;
+    };
+    SegmentType type;
+    Segment segment;
+};
+```
+
+```xml
+<Type Name="DemoSegment">
+    <DisplayString Condition="type == 0">{segment.line}</DisplayString>
+    <DisplayString Condition="type == 1">{segment.arc}</DisplayString>
+    <Expand>
+        <Synthetic Name="Parse">
+            <DisplayString Condition="type == 0">{segment.line}</DisplayString>
+            <DisplayString Condition="type == 1">{segment.arc}</DisplayString>
+        </Synthetic>
+    </Expand>
+</Type>
+```
+
 
 # Rectangle
 
 ```cpp
-class Rectangle
+class DemoRectangle
 {
 public:
-    float upperLeftX;
-    float upperLeftY;
+    float bottomLeftX;
+    float bottomLeftY;
     float width;
     float height;
 };
 ```
 
 ```xml
-<Type Name="Rectangle">
-  <DisplayString>List</DisplayString>
-  <Expand>
-    <Synthetic Name="[0]">
-      <DisplayString>Seg: ({upperLeftX},{upperLeftY}) - ({upperLeftX + width},{upperLeftY})</DisplayString>
-    </Synthetic>
-    <Synthetic Name="[1]">
-      <DisplayString>Seg: ({upperLeftX + width},{upperLeftY}) - ({upperLeftX + width},{upperLeftY + height})</DisplayString>
-    </Synthetic>
-    <Synthetic Name="[2]">
-      <DisplayString>Seg: ({upperLeftX + width},{upperLeftY + height}) - ({upperLeftX},{upperLeftY + height})</DisplayString>
-    </Synthetic>
-    <Synthetic Name="[3]">
-      <DisplayString>Seg: ({upperLeftX},{upperLeftY + height}) - ({upperLeftX},{upperLeftY})</DisplayString>
-    </Synthetic>
-  </Expand>
+<Type Name="DemoRectangle">
+    <DisplayString>List</DisplayString>
+    <Expand>
+        <Synthetic Name="[0]">
+            <DisplayString>Seg: ({bottomLeftX},{bottomLeftY}) - ({bottomLeftX + width},{bottomLeftY})</DisplayString>
+        </Synthetic>
+        <Synthetic Name="[1]">
+            <DisplayString>Seg: ({bottomLeftX + width},{bottomLeftY}) - ({bottomLeftX + width},{bottomLeftY + height})</DisplayString>
+        </Synthetic>
+        <Synthetic Name="[2]">
+            <DisplayString>Seg: ({bottomLeftX + width},{bottomLeftY + height}) - ({bottomLeftX},{bottomLeftY + height})</DisplayString>
+        </Synthetic>
+        <Synthetic Name="[3]">
+            <DisplayString>Seg: ({bottomLeftX},{bottomLeftY + height}) - ({bottomLeftX},{bottomLeftY})</DisplayString>
+        </Synthetic>
+    </Expand>
 </Type>
 ```
 
 # List of itself
 
 ```cpp
-class ListOfItself
+class DemoListOfItself
 {
 public:
-    struct ListToItself *Next, *Previous;
+    struct DemoListOfItself* Next, * Previous;
 
     float x;
     float y;
@@ -129,7 +160,7 @@ public:
 ```
 
 ```xml
-<Type Name="ListOfItself">
+<Type Name="DemoListOfItself">
     <DisplayString ExcludeView="item">List of Points</DisplayString>
     <DisplayString IncludeView="item">Pnt: ({x},{y})</DisplayString>
     <Expand>
